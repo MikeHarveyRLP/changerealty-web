@@ -656,5 +656,47 @@
         "tag": "h1"
       }
     ]
+  },
+  {
+    "key": "contact",
+    "title": "Contact Me",
+    "path": "/contact.html",
+    "fields": [
+      {
+        "name": "copy001",
+        "title": "LET’S TALK",
+        "value": "LET’S TALK",
+        "multiline": false,
+        "tag": "p"
+      },
+      {
+        "name": "copy002",
+        "title": "Your next change starts here.",
+        "value": "Your next change starts here.",
+        "multiline": false,
+        "tag": "h1"
+      },
+      {
+        "name": "copy003",
+        "title": "Have a question about buying, selling or a property? Send me a message and I’ll follo",
+        "value": "Have a question about buying, selling or a property? Send me a message and I’ll follow up personally.",
+        "multiline": true,
+        "tag": "p"
+      },
+      {
+        "name": "copy004",
+        "title": "How can I help?",
+        "value": "How can I help?",
+        "multiline": false,
+        "tag": "h2"
+      },
+      {
+        "name": "copy005",
+        "title": "Choose how you’d like me to reply and tell me a little about what you need.",
+        "value": "Choose how you’d like me to reply and tell me a little about what you need.",
+        "multiline": true,
+        "tag": "p"
+      }
+    ]
   }
 ]

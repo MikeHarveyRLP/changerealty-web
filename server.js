@@ -45,7 +45,7 @@ app.get("/api/content/homepage", async (req, res) => {
 });
 
 // Published page copy, with fixed document IDs and safe static fallback.
-const pageIds = new Set(["about", "buying", "selling", "mortgage", "evaluation", "tools", "waste", "search"]);
+const pageIds = new Set(["about", "buying", "selling", "mortgage", "evaluation", "tools", "waste", "search", "contact"]);
 const pageCache = new Map();
 app.get("/api/content/pages/:page", async (req,res) => {
  res.setHeader("Cache-Control","public, max-age=30");
