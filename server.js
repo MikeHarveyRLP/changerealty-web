@@ -45,7 +45,7 @@ app.get("/api/content/homepage", async (req, res) => {
 });
 
 // Published page copy, with fixed document IDs and safe static fallback.
-const pageIds = new Set(["about", "buying", "selling", "mortgage", "evaluation", "tools", "waste", "search", "contact"]);
+const pageIds = new Set(["about", "buying", "selling", "mortgage", "evaluation", "tools", "waste", "search", "contact", "privacy"]);
 const pageCache = new Map();
 app.get("/api/content/pages/:page", async (req,res) => {
  res.setHeader("Cache-Control","public, max-age=30");
@@ -66,6 +66,17 @@ app.get("/api/content/pages/:page", async (req,res) => {
  }catch{return res.json({content:cached&&Date.now()-cached.at<900000?cached.content:null});}
 });
 
+// Fixed legacy destinations only; preserve search query strings without open redirects.
+const legacyRedirects = {"/index.html": "/", "/contact": "/contact.html", "/about": "/about.html", "/buying": "/buying.html", "/selling": "/selling.html", "/privacy": "/privacy.html", "/map-search.html": "/map", "/listings.html": "/map", "/vow.html": "/map", "/recip.html": "/map", "/waste-calendar-copy.html": "/waste-calendar.html", "/officelistings.html": "/#office-title"};
+app.get(Object.keys(legacyRedirects), (req,res) => {
+ const destination=legacyRedirects[req.path.toLowerCase()];
+ if(!destination)return res.status(404).sendFile(path.join(__dirname,"public","notfound.html"));
+ const i=req.originalUrl.indexOf("?");
+ const query=i<0?"":req.originalUrl.slice(i);
+ const [target,fragment]=destination.split("#");
+ res.redirect(301,target+query+(fragment?"#"+fragment:""));
+});
+
 app.use(express.static(path.join(__dirname, "public")));
 
 app.get(["/studio", "/studio/*"], (req, res) => {
@@ -78,6 +89,12 @@ app.get("/map", (req, res) => {
 
 app.get("/", (req, res) => {
   res.sendFile(path.join(__dirname, "public", "index.html"));
+});
+
+// Unknown or retired content keeps a real 404 instead of redirecting to an unrelated page.
+app.use((req,res) => {
+ if(req.path.startsWith("/api/"))return res.status(404).json({error:"Not found"});
+ res.status(404).sendFile(path.join(__dirname,"public","notfound.html"));
 });
 
 app.listen(PORT, () => {

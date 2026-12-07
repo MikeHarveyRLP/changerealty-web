@@ -698,5 +698,166 @@
         "tag": "p"
       }
     ]
+  },
+  {
+    "key": "privacy",
+    "title": "Privacy Policy",
+    "path": "/privacy.html",
+    "fields": [
+      {
+        "name": "copy001",
+        "title": "Page heading",
+        "value": "Your information. Your choices.",
+        "multiline": false,
+        "tag": "h1"
+      },
+      {
+        "name": "copy002",
+        "title": "Introduction",
+        "value": "How information is handled on this website.",
+        "multiline": true,
+        "tag": "p"
+      },
+      {
+        "name": "copy003",
+        "title": "About this notice — heading",
+        "value": "About this notice",
+        "multiline": false,
+        "tag": "h2"
+      },
+      {
+        "name": "copy004",
+        "title": "About this notice",
+        "value": "This notice explains how information is handled when you use the Change Realty website or send a request to Mike Harvey, Royal LePage Wolle Realty. It covers the website inquiry forms, property search and linked tools.",
+        "multiline": true,
+        "tag": "p"
+      },
+      {
+        "name": "copy005",
+        "title": "Information you provide — heading",
+        "value": "Information you provide",
+        "multiline": false,
+        "tag": "h2"
+      },
+      {
+        "name": "copy006",
+        "title": "Information you provide",
+        "value": "Depending on the form, you may provide your name, email, phone number, preferred contact method, message or question, appointment preferences, and the property or listing you are asking about. A home evaluation request also includes the property address and any details you choose to share. Please do not include passwords, identity documents, banking details or other sensitive information in these forms.",
+        "multiline": true,
+        "tag": "p"
+      },
+      {
+        "name": "copy007",
+        "title": "How inquiries are used — heading",
+        "value": "How inquiries are used",
+        "multiline": false,
+        "tag": "h2"
+      },
+      {
+        "name": "copy008",
+        "title": "How inquiries are used",
+        "value": "Your inquiry details are sent to Mike by email and text so he can respond, arrange a showing, discuss a home evaluation or follow up on your mortgage-consultant request. A mortgage request goes to Mike; the website does not automatically send it to a lender. Submitting an inquiry does not subscribe you to a newsletter.",
+        "multiline": true,
+        "tag": "p"
+      },
+      {
+        "name": "copy009",
+        "title": "Services that support the website — heading",
+        "value": "Services that support the website",
+        "multiline": false,
+        "tag": "h2"
+      },
+      {
+        "name": "copy010",
+        "title": "Services that support the website",
+        "value": "Railway hosts the website and API. Twilio delivers text notifications, Resend delivers email notifications, and Microsoft Outlook receives the lead emails. These services process information needed to deliver your inquiry. Sanity manages public website text and images; the inquiry forms do not save your message in Sanity. Supabase stores the property listing data used for search. Some service providers process information outside Canada.",
+        "multiline": true,
+        "tag": "p"
+      },
+      {
+        "name": "copy011",
+        "title": "Technical information and cookies — heading",
+        "value": "Technical information and cookies",
+        "multiline": false,
+        "tag": "h2"
+      },
+      {
+        "name": "copy012",
+        "title": "Technical information and cookies",
+        "value": "Website hosting and embedded services may receive technical information such as your IP address, browser details and request logs. The inquiry API uses your IP address for a temporary submission limit to help reduce abuse. Embedded maps, videos, tours and other tools may use cookies or similar technologies under their own privacy notices. Editor sign-in uses its own authentication and is separate from public inquiry forms.",
+        "multiline": true,
+        "tag": "p"
+      },
+      {
+        "name": "copy013",
+        "title": "Maps, tours and reminder tools — heading",
+        "value": "Maps, tours and reminder tools",
+        "multiline": false,
+        "tag": "h2"
+      },
+      {
+        "name": "copy014",
+        "title": "Maps, tours and reminder tools",
+        "value": "Google Maps and external property tours are provided by third parties. Loading or opening them may share technical information with those providers. The waste-reminder tool runs as a separate service; information entered in that tool follows its own submission flow rather than the general contact form. Review the notices and settings of any external service you use.",
+        "multiline": true,
+        "tag": "p"
+      },
+      {
+        "name": "copy015",
+        "title": "Keeping and protecting information — heading",
+        "value": "Keeping and protecting information",
+        "multiline": false,
+        "tag": "h2"
+      },
+      {
+        "name": "copy016",
+        "title": "Keeping and protecting information",
+        "value": "The website uses HTTPS, and service credentials are kept on the server. Inquiry copies may remain in Mike’s email, text-message records and the delivery providers’ systems. The website does not apply a single automatic deletion period to all of those copies. Contact Mike to discuss retention or request deletion of your inquiry; any applicable recordkeeping requirements may also need to be considered.",
+        "multiline": true,
+        "tag": "p"
+      },
+      {
+        "name": "copy017",
+        "title": "Your choices and requests — heading",
+        "value": "Your choices and requests",
+        "multiline": false,
+        "tag": "h2"
+      },
+      {
+        "name": "copy018",
+        "title": "Your choices and requests",
+        "value": "You can browse property listings without completing an inquiry form. To ask about your information, request access or a correction, discuss deletion, or ask Mike to stop further follow-up, use the Contact Me page or call or text 519-588-8088. Requests will be considered under applicable privacy requirements.",
+        "multiline": true,
+        "tag": "p"
+      },
+      {
+        "name": "copy019",
+        "title": "Contact — heading",
+        "value": "Contact",
+        "multiline": false,
+        "tag": "h2"
+      },
+      {
+        "name": "copy020",
+        "title": "Contact",
+        "value": "Mike Harvey · Change Realty · Royal LePage Wolle Realty. Office: 7-180 Northfield Dr W, Waterloo, ON N2L 0C7. Call or text: 519-588-8088. For a written privacy request, use the Contact Me form and include “Privacy request” in your message.",
+        "multiline": true,
+        "tag": "p"
+      },
+      {
+        "name": "copy021",
+        "title": "Updates — heading",
+        "value": "Updates",
+        "multiline": false,
+        "tag": "h2"
+      },
+      {
+        "name": "copy022",
+        "title": "Updates",
+        "value": "This notice may be updated when the website or its information-handling practices change. Last updated: December 7, 2026.",
+        "multiline": true,
+        "tag": "p"
+      }
+    ]
   }
 ]
