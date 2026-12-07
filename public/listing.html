@@ -1069,29 +1069,39 @@
     }
 
     function formatPrice(listing) {
-      const price = listing.list_price ?? listing.listPrice ?? listing.price ?? null;
-      if (price === null || price === undefined || price === "") {
-        if (listing.is_lease) {
-          const leaseAmount = listing.lease_amount ?? listing.leaseAmount ?? null;
-          if (leaseAmount) {
-            return `${new Intl.NumberFormat("en-CA", {
-              style: "currency",
-              currency: "CAD",
-              maximumFractionDigits: 0
-            }).format(Number(leaseAmount))}/month`;
-          }
-          return "For Lease";
-        }
-        return "Price on request";
+      if (listing.is_lease) {
+        const raw = getRawObject(listing) || {};
+        const amount = listing.lease_amount ?? listing.leaseAmount ?? null;
+        const rate = Number(amount);
+        if (amount === null || amount === "" || !Number.isFinite(rate) || rate <= 0) return "For Lease";
+    
+        const unit = String(listing.lease_per_unit || raw.LeasePerUnit || "").trim();
+        const frequency = String(raw.LeaseAmountFrequency || listing.lease_amount_frequency || "").trim();
+        const period = value => {
+          if (/\b(month|monthly|mo)\b/i.test(value)) return "/month";
+          if (/\b(year|yearly|annual|annually|yr)\b/i.test(value)) return "/year";
+          if (/\b(week|weekly|wk)\b/i.test(value)) return "/week";
+          if (/\b(day|daily)\b/i.test(value)) return "/day";
+          return "";
+        };
+        let basis = "";
+        if (/square\s*(feet|foot)|sq\.?\s*ft|\bsf\b|\bft[2²]/i.test(unit)) basis = "/sq ft";
+        else if (/square\s*met|sq\.?\s*m|\bm[2²]/i.test(unit)) basis = "/sq m";
+        else if (/\bacres?\b/i.test(unit)) basis = "/acre";
+        else if (unit && !period(unit)) basis = " (" + unit + ")";
+        const billingPeriod = period(frequency) || period(unit);
+        const otherFrequency = frequency && !period(frequency) && frequency.toLowerCase() !== unit.toLowerCase() ? " (" + frequency + ")" : "";
+        return new Intl.NumberFormat("en-CA", {
+          style: "currency", currency: "CAD", minimumFractionDigits: 0, maximumFractionDigits: 2
+        }).format(rate) + basis + billingPeriod + otherFrequency;
       }
-
+    
+      const price = listing.list_price ?? listing.listPrice ?? listing.price ?? null;
+      if (price === null || price === undefined || price === "") return "Price on request";
       const n = Number(price);
       if (Number.isNaN(n)) return String(price);
-
       return new Intl.NumberFormat("en-CA", {
-        style: "currency",
-        currency: "CAD",
-        maximumFractionDigits: 0
+        style: "currency", currency: "CAD", maximumFractionDigits: 0
       }).format(n);
     }
 
