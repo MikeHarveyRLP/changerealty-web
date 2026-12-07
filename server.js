@@ -5,6 +5,7 @@ const dotenv = require("dotenv");
 dotenv.config();
 
 const app = express();
+require("./site-seo").installSeo(app);
 const PORT = process.env.PORT || 3000;
 
 app.get("/config.js", (req, res) => {
@@ -67,7 +68,7 @@ app.get("/api/content/pages/:page", async (req,res) => {
 });
 
 // Fixed legacy destinations only; preserve search query strings without open redirects.
-const legacyRedirects = {"/index.html": "/", "/contact": "/contact.html", "/about": "/about.html", "/buying": "/buying.html", "/selling": "/selling.html", "/privacy": "/privacy.html", "/map-search.html": "/map", "/listings.html": "/map", "/vow.html": "/map", "/recip.html": "/map", "/waste-calendar-copy.html": "/waste-calendar.html", "/officelistings.html": "/#office-title"};
+const legacyRedirects = {"/index.html": "/", "/map.html": "/map", "/contact": "/contact.html", "/about": "/about.html", "/buying": "/buying.html", "/selling": "/selling.html", "/privacy": "/privacy.html", "/map-search.html": "/map", "/listings.html": "/map", "/vow.html": "/map", "/recip.html": "/map", "/waste-calendar-copy.html": "/waste-calendar.html", "/officelistings.html": "/#office-title"};
 app.get(Object.keys(legacyRedirects), (req,res) => {
  const destination=legacyRedirects[req.path.toLowerCase()];
  if(!destination)return res.status(404).sendFile(path.join(__dirname,"public","notfound.html"));
