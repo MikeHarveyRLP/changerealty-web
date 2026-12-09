@@ -964,11 +964,15 @@
 <meta name="twitter:title" content="Change Realty | Listing Details">
 <meta name="twitter:description" content="View property photos, details and showing options with Mike Harvey, Change Realty.">
 <link rel="icon" type="image/png" href="/favicon.png">
+<script src="/assets/shell.js" defer></script>
+<link rel="stylesheet" href="/assets/shared-shell.css"><script src="/assets/site-settings.js" defer></script>
+<script src="/assets/vendor/supabase.js" defer></script><script src="/assets/accounts.js" defer></script><link rel="stylesheet" href="/assets/accounts.css">
 </head>
 <body>
+<!--SITE_HEADER-->
   <div class="container">
     <div class="topbar">
-      <a class="back-link" href="/map">← Back to map</a>
+      <a class="back-link" href="/map">Back to map</a>
 
       <div class="topbar-actions">
         <a class="top-btn" href="/map">All listings</a>
@@ -1047,13 +1051,13 @@
 
   <div class="photo-lightbox" id="photoLightbox" hidden aria-modal="true" role="dialog" aria-label="Listing photo viewer">
     <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close photo viewer">×</button>
-    <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous photo">‹</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous photo">Prev</button>
 
     <div class="lightbox-image-wrap">
       <img id="lightboxImage" src="" alt="Listing photo" />
     </div>
 
-    <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next photo">›</button>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next photo">Next</button>
 
     <div class="lightbox-caption" id="lightboxCaption"></div>
     <div class="lightbox-count" id="lightboxCount"></div>
@@ -1933,9 +1937,9 @@
               <div class="gallery-wrap">
                 ${currentPhotos.length ? `
                   <div class="gallery-main">
-                    <button type="button" class="gallery-nav prev" id="galleryPrev" aria-label="Previous photo">‹</button>
+                    <button type="button" class="gallery-nav prev" id="galleryPrev" aria-label="Previous photo">Prev</button>
                     <img id="mainListingPhoto" src="${escapeHtml(currentPhotos[0].url)}" alt="${escapeHtml(currentPhotos[0].alt || "Listing photo")}" loading="eager" />
-                    <button type="button" class="gallery-nav next" id="galleryNext" aria-label="Next photo">›</button>
+                    <button type="button" class="gallery-nav next" id="galleryNext" aria-label="Next photo">Next</button>
                     <div class="gallery-count" id="galleryCount">1 / ${currentPhotos.length}</div>
                   </div>
 
@@ -2037,5 +2041,6 @@
 
     loadListing();
   </script>
+<!--SITE_FOOTER-->
 </body>
 </html>

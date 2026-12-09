@@ -1,0 +1,1 @@
+export{t as default}from"./sanity-DnxIod3X.js";

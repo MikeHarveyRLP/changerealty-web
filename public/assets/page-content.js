@@ -10,7 +10,7 @@
   document.querySelectorAll('[data-page-copy]').forEach(el=>{
    if(!baseline.has(el))baseline.set(el,el.innerHTML);
    const value=c.copy?.[el.dataset.pageCopy];
-   if(typeof value==='string'&&value.trim()&&value.length<=6000)el.textContent=value;
+   if(typeof value==='string'&&value.trim()&&value.length<=6000)el.textContent=value.replace(/[↗→←]/g,'').trim();
    else el.innerHTML=baseline.get(el);
   });
   for(const [name,field]of [['--page-heading-font','headingFont'],['--page-body-font','bodyFont']]){
@@ -26,6 +26,10 @@
   document.documentElement.classList.toggle('cms-page-heading-font',Boolean(fonts[c.headingFont]));
   document.documentElement.classList.toggle('cms-page-body-font',Boolean(fonts[c.bodyFont]));
   if(image){let next=originalImage;try{const u=new URL(c.portraitUrl);if(u.protocol==='https:'&&u.hostname==='cdn.sanity.io')next=u.href}catch{}image.src=next;}
+  for(const [field,css]of [['sectionHeadingSize','--page-h2-size'],['subheadingSize','--page-h3-size'],['labelSize','--page-label-size']]){const n=c[field];if(Number.isFinite(n)&&n>=10&&n<=56)document.documentElement.style.setProperty(css,n+'px');else document.documentElement.style.removeProperty(css)}
+  for(const [field,cls]of [['sectionHeadingSize','cms-page-h2-size'],['subheadingSize','cms-page-h3-size'],['labelSize','cms-page-label-size']])document.documentElement.classList.toggle(cls,Number.isFinite(c[field])&&c[field]>=10&&c[field]<=56);
+  document.querySelectorAll('main :is(h1,h2,h3)[data-page-copy]').forEach(el=>{const n=c.textSizes?.[el.dataset.pageCopy];const valid=Number.isFinite(n)&&n>=14&&n<=72;el.classList.toggle('cms-individual-heading-size',valid);if(valid)el.style.setProperty('--individual-heading-size',n+'px');else el.style.removeProperty('--individual-heading-size')});
+  for(const name of ['additionalPhoto1','additionalPhoto2']){const el=document.querySelector('[data-page-image="'+name+'"]');if(!el)continue;let url=null;try{const u=new URL(c[name+'Url']);if(u.protocol==='https:'&&u.hostname==='cdn.sanity.io')url=u.href}catch{}if(url){el.src=url;el.alt=String(c[name+'Alt']||'');el.hidden=false}else{el.hidden=true;el.removeAttribute('src')}}
   document.documentElement.classList.add('cms-page-active');
  }
  if(new URLSearchParams(location.search).get('editorPreview')==='1'){

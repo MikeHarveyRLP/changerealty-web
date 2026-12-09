@@ -9,7 +9,7 @@ function installSeo(app){
   const editorOrApi=/^\/(studio|api)(\/|$)/.test(path);
   const filteredSearch=['/map','/map.html'].includes(path)&&Boolean(req.originalUrl.includes('?'));
   const previewQuery=Object.prototype.hasOwnProperty.call(req.query||{},'editorPreview');
-  if(host!=='www.changerealty.ca'||editorOrApi||path==='/listing.html'||path==='/notfound.html'||filteredSearch||previewQuery)res.setHeader('X-Robots-Tag','noindex, follow');
+  if(host!=='www.changerealty.ca'||editorOrApi||path==='/listing.html'||path==='/account.html'||path==='/notfound.html'||filteredSearch||previewQuery)res.setHeader('X-Robots-Tag','noindex, follow');
   next();
  });
  app.get('/robots.txt',(req,res)=>res.type('text/plain').send('User-agent: *\nAllow: /\nDisallow: /studio/\nDisallow: /api/\nSitemap: '+SITE_ORIGIN+'/sitemap.xml\n'));

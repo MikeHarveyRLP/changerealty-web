@@ -8,7 +8,7 @@
  const video=document.querySelector('#hero-video'),control=document.querySelector('.video-control');
  if(video){
   video.muted=true;
-  const update=()=>{control.textContent=video.paused?'Play video ▷':'Pause video Ⅱ';control.setAttribute('aria-label',video.paused?'Play background video':'Pause background video')};
+  const update=()=>{control.textContent=video.paused?'Play video':'Pause video Ⅱ';control.setAttribute('aria-label',video.paused?'Play background video':'Pause background video')};
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const motion=()=>{if(reduced.matches){video.autoplay=false;video.pause()}else video.play().catch(update);update()};motion();reduced.addEventListener('change',motion);
   video.addEventListener('play',update);video.addEventListener('pause',update);

@@ -3,3 +3,9 @@
 .cms-page-active.cms-page-heading-font main :is(h1,h2,h3)[data-page-copy]{font-family:var(--page-heading-font)}
 .cms-page-active.cms-page-heading-size main h1[data-page-copy]{font-size:clamp(26px,5vw,var(--page-heading-size))}
 .cms-page-active.cms-page-body-size main p[data-page-copy]{font-size:var(--page-body-size)}
+
+.cms-page-h2-size main h2{font-size:var(--page-h2-size)}
+.cms-page-h3-size main h3{font-size:var(--page-h3-size)}
+.cms-page-label-size main .eyebrow{font-size:var(--page-label-size)}
+
+.cms-page-active main :is(h1,h2,h3).cms-individual-heading-size{font-size:clamp(14px,7vw,var(--individual-heading-size))}

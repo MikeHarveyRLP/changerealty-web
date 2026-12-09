@@ -486,6 +486,13 @@
         "value": "Call or text Mike ↗",
         "multiline": false,
         "tag": "a"
+      },
+      {
+        "name": "copy201",
+        "title": "Section heading — Mortgage payment calculator",
+        "value": "Mortgage payment calculator",
+        "multiline": false,
+        "tag": "h2"
       }
     ]
   },
@@ -549,6 +556,13 @@
         "value": "This is a request for a personal market evaluation, not an instant automated valuation or formal appraisal.",
         "multiline": true,
         "tag": "p"
+      },
+      {
+        "name": "copy201",
+        "title": "Section heading — Request your home evaluation",
+        "value": "Request your home evaluation",
+        "multiline": false,
+        "tag": "h2"
       }
     ]
   },
@@ -640,41 +654,6 @@
         "value": "The referral directory is in development.",
         "multiline": true,
         "tag": "p"
-      },
-      {
-        "name": "copy013",
-        "title": "Trade & supply referrals — paragraph 3",
-        "value": "PLANNING A MOVE?",
-        "multiline": true,
-        "tag": "p"
-      },
-      {
-        "name": "copy014",
-        "title": "Section heading — A few useful starting points",
-        "value": "A few useful starting points.",
-        "multiline": false,
-        "tag": "h2"
-      },
-      {
-        "name": "copy015",
-        "title": "A few useful starting points — paragraph 1",
-        "value": "Estimate mortgage payments ↗",
-        "multiline": false,
-        "tag": "a"
-      },
-      {
-        "name": "copy016",
-        "title": "A few useful starting points — paragraph 2",
-        "value": "Request a home evaluation ↗",
-        "multiline": false,
-        "tag": "a"
-      },
-      {
-        "name": "copy017",
-        "title": "A few useful starting points — paragraph 3",
-        "value": "Search available properties ↗",
-        "multiline": false,
-        "tag": "a"
       }
     ]
   },
@@ -780,6 +759,13 @@
         "value": "Choose how you’d like me to reply and tell me a little about what you need.",
         "multiline": true,
         "tag": "p"
+      },
+      {
+        "name": "copy201",
+        "title": "Section heading — Contact Mike",
+        "value": "Contact Mike",
+        "multiline": false,
+        "tag": "h2"
       }
     ]
   },
