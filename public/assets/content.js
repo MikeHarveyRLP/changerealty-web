@@ -5,6 +5,7 @@
  const baseline=new Map();
  const text=(selector,value,max=1800)=>{const el=document.querySelector(selector);if(!el)return;if(!baseline.has(selector))baseline.set(selector,el.innerHTML);if(typeof value==='string'&&value.trim()&&value.length<=max)el.textContent=value;else el.innerHTML=baseline.get(selector)};
  const video=document.querySelector('#hero-video'),source=video?.querySelector('source');const originalVideo=source?.getAttribute('src'),originalPoster=video?.getAttribute('poster');
+ const heroLogo=document.querySelector('.hero-brand-logo'),originalHeroLogo=heroLogo?.getAttribute('src');
  let previewActive=false;
  function asset(value){try{const url=new URL(value);return url.protocol==='https:'&&url.hostname==='cdn.sanity.io'?url.href:null}catch{return null}}
  function size(name,value,min,max){if(Number.isFinite(value)&&value>=min&&value<=max)document.documentElement.style.setProperty(name,value+'px');else document.documentElement.style.removeProperty(name)}
@@ -16,6 +17,7 @@
   size('--cms-hero-size',c.heroSize,36,88);size('--cms-heading-size',c.headingSize,26,60);size('--cms-body-size',c.bodySize,13,22);size('--cms-office-size',c.officeSize,24,48);
   size('--cms-label-size',c.labelSize,9,20);
   for(const [selector,field]of [['#hero-title','heroBold'],['#experience-title','experienceBold'],['#office-title','officeBold'],['.experience-copy','bodyBold'],['.experience .eyebrow,.office-section .eyebrow','labelsBold']])document.querySelectorAll(selector).forEach(el=>{if(typeof c[field]==='boolean')el.style.fontWeight=c[field]?'700':'400';else el.style.removeProperty('font-weight')});
+  if(heroLogo){heroLogo.src=asset(c.heroLogoUrl)||originalHeroLogo;heroLogo.alt=typeof c.heroLogoAlt==='string'&&c.heroLogoAlt.trim()?c.heroLogoAlt.slice(0,160):'Change Realty';}
   if(video&&source){const next=asset(c.heroVideoUrl)||originalVideo;if(source.getAttribute('src')!==next){source.src=next;video.load();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)video.play().catch(()=>{})}const poster=asset(c.heroPosterUrl)||originalPoster;if(poster)video.setAttribute('poster',poster);else video.removeAttribute('poster');}
  }
  if(new URLSearchParams(location.search).get('editorPreview')==='1'){

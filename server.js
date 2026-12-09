@@ -37,7 +37,7 @@ app.get("/api/content/homepage", async (req, res) => {
   if (homepageCache && Date.now() - homepageCacheAt < 60000) return res.json({content:homepageCache});
   try {
     if (!homepageRequest) homepageRequest = (async () => {
-      const query = '*[_type == "homepage" && _id == "homepage"][0]{heroEyebrow,heroTitle,searchLabel,searchPlaceholder,searchButton,experienceEyebrow,experienceTitle,experienceText,officeEyebrow,officeTitle,headingFont,bodyFont,heroSize,headingSize,bodySize,officeSize,labelSize,heroBold,experienceBold,officeBold,bodyBold,labelsBold,"heroVideoUrl":heroVideo.asset->url,"heroPosterUrl":heroPoster.asset->url}';
+      const query = '*[_type == "homepage" && _id == "homepage"][0]{heroEyebrow,heroTitle,searchLabel,searchPlaceholder,searchButton,experienceEyebrow,experienceTitle,experienceText,officeEyebrow,officeTitle,headingFont,bodyFont,heroSize,headingSize,bodySize,officeSize,labelSize,heroBold,experienceBold,officeBold,bodyBold,labelsBold,"heroVideoUrl":heroVideo.asset->url,"heroPosterUrl":heroPoster.asset->url,"heroLogoUrl":heroLogo.asset->url,heroLogoAlt}';
       const params = new URLSearchParams({query,perspective:"published"});
       const response = await fetch("https://" + project + ".apicdn.sanity.io/v2025-02-19/data/query/" + dataset + "?" + params, {signal:AbortSignal.timeout(4000)});
       if (!response.ok) throw new Error("Content unavailable");

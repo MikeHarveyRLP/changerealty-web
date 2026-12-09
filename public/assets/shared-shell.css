@@ -41,3 +41,11 @@ footer.global-footer{display:grid;grid-template-columns:1fr auto 1fr;align-items
 .global-header .brand-button,.global-footer .brand-button,.global-actions a{font-size:var(--shell-button-size,12px);font-weight:var(--shell-button-weight,400)}
 .global-footer .brokerage p{font-weight:var(--shell-footer-weight,400)}
 @media(max-width:760px){.global-brand{grid-template-columns:144px minmax(0,1fr);gap:14px}.global-brand .rlp-logo{width:144px}.global-header .global-name{font-size:clamp(13px,4vw,var(--shell-header-name-size,var(--shell-name-size,20px)))}.global-role{font-size:var(--shell-role-size,9px)}.global-header .brand-button{font-size:var(--shell-button-size,10px)}.hero-brand-logo{width:130px;height:130px;margin-bottom:12px}.hero{height:650px}.hero h1{font-size:38px}.global-footer .footer-identity{justify-self:start;text-align:left;align-items:flex-start}}
+
+/* Hero logo and centred identity blocks */
+.hero-brand-logo{background:transparent;padding:0;border-radius:0}
+.global-header .global-identity,.global-footer .footer-identity{align-items:center;text-align:center}
+.global-footer .footer-identity{justify-self:center}
+.global-footer .brokerage{justify-self:center;text-align:center}
+.global-footer .brokerage img{margin-left:auto;margin-right:auto}
+@media(max-width:760px){.global-header .global-identity,.global-footer .footer-identity{align-items:center;text-align:center;justify-self:center}.global-footer .brokerage{justify-self:center;text-align:center}}
