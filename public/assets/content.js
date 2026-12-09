@@ -17,6 +17,7 @@
   size('--cms-hero-size',c.heroSize,36,88);size('--cms-heading-size',c.headingSize,26,60);size('--cms-body-size',c.bodySize,13,22);size('--cms-office-size',c.officeSize,24,48);
   size('--cms-label-size',c.labelSize,9,20);
   for(const [selector,field]of [['#hero-title','heroBold'],['#experience-title','experienceBold'],['#office-title','officeBold'],['.experience-copy','bodyBold'],['.experience .eyebrow,.office-section .eyebrow','labelsBold']])document.querySelectorAll(selector).forEach(el=>{if(typeof c[field]==='boolean')el.style.fontWeight=c[field]?'700':'400';else el.style.removeProperty('font-weight')});
+  size('--hero-logo-size',c.heroLogoSize,80,420);size('--hero-logo-mobile-size',c.heroLogoMobileSize,70,300);
   if(heroLogo){heroLogo.src=asset(c.heroLogoUrl)||originalHeroLogo;heroLogo.alt=typeof c.heroLogoAlt==='string'&&c.heroLogoAlt.trim()?c.heroLogoAlt.slice(0,160):'Change Realty';}
   if(video&&source){const next=asset(c.heroVideoUrl)||originalVideo;if(source.getAttribute('src')!==next){source.src=next;video.load();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)video.play().catch(()=>{})}const poster=asset(c.heroPosterUrl)||originalPoster;if(poster)video.setAttribute('poster',poster);else video.removeAttribute('poster');}
  }

@@ -49,3 +49,9 @@ footer.global-footer{display:grid;grid-template-columns:1fr auto 1fr;align-items
 .global-footer .brokerage{justify-self:center;text-align:center}
 .global-footer .brokerage img{margin-left:auto;margin-right:auto}
 @media(max-width:760px){.global-header .global-identity,.global-footer .footer-identity{align-items:center;text-align:center;justify-self:center}.global-footer .brokerage{justify-self:center;text-align:center}}
+
+/* Adjustable hero logo; scale the hero with its content to avoid clipping. */
+.hero .hero-brand-logo{width:var(--hero-logo-size,320px);height:auto;aspect-ratio:1;max-width:80vw}
+.hero{height:auto;min-height:620px;padding:40px 0 70px}
+@media(min-width:1500px){.hero{min-height:690px}}
+@media(max-width:760px){.hero .hero-brand-logo{width:var(--hero-logo-mobile-size,260px);height:auto;max-width:80vw}.hero{height:auto;min-height:650px;padding:32px 0 70px}}

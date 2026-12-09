@@ -2,11 +2,14 @@ import {defineType,defineField} from 'sanity';
 const text=(name,title,group,value,max=200)=>defineField({name,title,type:'string',group,initialValue:value,validation:r=>r.required().max(max)});
 const size=(name,title,value,min,max)=>defineField({name,title,type:'number',group:'style',initialValue:value,validation:r=>r.required().integer().min(min).max(max),description:`Pixels. Choose ${min}–${max}; mobile sizes adjust automatically.`});
 export default defineType({name:'homepage',title:'Homepage',type:'document',groups:[{name:'hero',title:'Video & search',default:true},{name:'experience',title:'Experience message'},{name:'listings',title:'Office listings'},{name:'style',title:'Fonts & sizes'}],fields:[
+ defineField({name:'heroEyebrow',title:'Legacy hero label',type:'string',hidden:true,description:'Retained for compatibility; the logo replaces this text on the website.'}),
  text('heroTitle','Main headline','hero','Where’s your next change?',100),
  text('searchLabel','Search field label','hero','Location or MLS®'),
  text('searchPlaceholder','Search placeholder','hero','City, address or MLS® number'),
  text('searchButton','Search button text','hero','Search',30),
  defineField({name:'heroLogo',title:'Logo over video',type:'image',group:'hero',description:'Transparent logo displayed on top of the playing video. Leave empty to use the supplied white-letter Change Realty logo.',options:{hotspot:true}}),
+ defineField({name:'heroLogoSize',title:'Logo over video size — desktop',type:'number',group:'hero',description:'Width in pixels, 80–420. Leave empty for 320 (twice the original size).',validation:r=>r.integer().min(80).max(420)}),
+ defineField({name:'heroLogoMobileSize',title:'Logo over video size — mobile',type:'number',group:'hero',description:'Width in pixels, 70–300. Leave empty for 260.',validation:r=>r.integer().min(70).max(300)}),
  text('heroLogoAlt','Logo description','hero','Change Realty',160),
  defineField({name:'heroVideo',title:'Background video',type:'file',group:'hero',options:{accept:'video/mp4'},description:'Optional MP4 upload. Leave empty to retain the existing website video.'}),
  defineField({name:'heroPoster',title:'Video cover image (loading / fallback only)',type:'image',group:'hero',options:{hotspot:true},description:'Still image shown before the MP4 plays or if playback is unavailable. To change the logo on top of the video, use Logo over video.'}),
