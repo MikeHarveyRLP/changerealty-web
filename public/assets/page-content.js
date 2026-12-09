@@ -30,6 +30,7 @@
   for(const [field,cls]of [['sectionHeadingSize','cms-page-h2-size'],['subheadingSize','cms-page-h3-size'],['labelSize','cms-page-label-size']])document.documentElement.classList.toggle(cls,Number.isFinite(c[field])&&c[field]>=10&&c[field]<=56);
   document.querySelectorAll('main :is(h1,h2,h3)[data-page-copy]').forEach(el=>{const n=c.textSizes?.[el.dataset.pageCopy];const valid=Number.isFinite(n)&&n>=14&&n<=72;el.classList.toggle('cms-individual-heading-size',valid);if(valid)el.style.setProperty('--individual-heading-size',n+'px');else el.style.removeProperty('--individual-heading-size')});
   for(const name of ['additionalPhoto1','additionalPhoto2']){const el=document.querySelector('[data-page-image="'+name+'"]');if(!el)continue;let url=null;try{const u=new URL(c[name+'Url']);if(u.protocol==='https:'&&u.hostname==='cdn.sanity.io')url=u.href}catch{}if(url){el.src=url;el.alt=String(c[name+'Alt']||'');el.hidden=false}else{el.hidden=true;el.removeAttribute('src')}}
+  document.querySelectorAll('main h1,main h2,main h3').forEach(el=>{const v=c.textBold?.[el.dataset.pageCopy]??c.headingBold;if(typeof v==='boolean')el.style.fontWeight=v?'700':'400';else el.style.removeProperty('font-weight')});document.querySelectorAll('main p[data-page-copy]').forEach(el=>{if(typeof c.bodyBold==='boolean')el.style.fontWeight=c.bodyBold?'700':'400';else el.style.removeProperty('font-weight')});
   document.documentElement.classList.add('cms-page-active');
  }
  if(new URLSearchParams(location.search).get('editorPreview')==='1'){

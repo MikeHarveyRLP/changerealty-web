@@ -37,7 +37,7 @@ app.get("/api/content/homepage", async (req, res) => {
   if (homepageCache && Date.now() - homepageCacheAt < 60000) return res.json({content:homepageCache});
   try {
     if (!homepageRequest) homepageRequest = (async () => {
-      const query = '*[_type == "homepage" && _id == "homepage"][0]{heroEyebrow,heroTitle,searchLabel,searchPlaceholder,searchButton,experienceEyebrow,experienceTitle,experienceText,officeEyebrow,officeTitle,headingFont,bodyFont,heroSize,headingSize,bodySize,officeSize,"heroVideoUrl":heroVideo.asset->url,"heroPosterUrl":heroPoster.asset->url}';
+      const query = '*[_type == "homepage" && _id == "homepage"][0]{heroEyebrow,heroTitle,searchLabel,searchPlaceholder,searchButton,experienceEyebrow,experienceTitle,experienceText,officeEyebrow,officeTitle,headingFont,bodyFont,heroSize,headingSize,bodySize,officeSize,labelSize,heroBold,experienceBold,officeBold,bodyBold,labelsBold,"heroVideoUrl":heroVideo.asset->url,"heroPosterUrl":heroPoster.asset->url}';
       const params = new URLSearchParams({query,perspective:"published"});
       const response = await fetch("https://" + project + ".apicdn.sanity.io/v2025-02-19/data/query/" + dataset + "?" + params, {signal:AbortSignal.timeout(4000)});
       if (!response.ok) throw new Error("Content unavailable");
@@ -63,7 +63,7 @@ app.get("/api/content/pages/:page", async (req,res) => {
  const cached=pageCache.get(key);
  if(cached&&Date.now()-cached.at<60000)return res.json({content:cached.content});
  try {
-  const query='*[_type == $type && _id == $id][0]{copy,headingFont,bodyFont,headingSize,bodySize,sectionHeadingSize,subheadingSize,labelSize,textSizes,"portraitUrl":portrait.asset->url,"additionalPhoto1Url":additionalPhoto1.asset->url,"additionalPhoto2Url":additionalPhoto2.asset->url,additionalPhoto1Alt,additionalPhoto2Alt}';
+  const query='*[_type == $type && _id == $id][0]{copy,headingFont,bodyFont,headingSize,bodySize,sectionHeadingSize,subheadingSize,labelSize,textSizes,textBold,headingBold,bodyBold,"portraitUrl":portrait.asset->url,"additionalPhoto1Url":additionalPhoto1.asset->url,"additionalPhoto2Url":additionalPhoto2.asset->url,additionalPhoto1Alt,additionalPhoto2Alt}';
   const params=new URLSearchParams({query,'$id':JSON.stringify('page-'+key),'$type':JSON.stringify('page_'+key),perspective:'published'});
   const response=await fetch('https://'+project+'.apicdn.sanity.io/v2025-02-19/data/query/'+dataset+'?'+params,{signal:AbortSignal.timeout(4000)});
   if(!response.ok)throw Error('Content unavailable');
@@ -81,7 +81,7 @@ app.get('/api/content/site-settings',async(req,res)=>{
  const project=String(process.env.SANITY_PROJECT_ID||''),dataset=String(process.env.SANITY_DATASET||'production');
  if(!/^[a-z0-9]{3,32}$/.test(project)||!/^[a-z0-9_-]{1,64}$/.test(dataset))return res.json({content:null});
  if(siteSettingsCache&&Date.now()-siteSettingsAt<60000)return res.json({content:siteSettingsCache});
- try{const query='*[_type == "siteSettings" && _id == "site-settings"][0]{name,role,phone,brokerage,address,nameSize,navSize,footerSize}';const params=new URLSearchParams({query,perspective:'published'});const response=await fetch('https://'+project+'.apicdn.sanity.io/v2025-02-19/data/query/'+dataset+'?'+params,{signal:AbortSignal.timeout(4000)});if(!response.ok)throw Error('Unavailable');const content=(await response.json()).result||null;if(content){siteSettingsCache=content;siteSettingsAt=Date.now()}res.json({content});}catch{res.json({content:siteSettingsCache})}
+ try{const query='*[_type == "siteSettings" && _id == "site-settings"][0]{name,role,phone,brokerage,address,nameSize,navSize,footerSize,headerNameSize,footerNameSize,roleSize,buttonSize,nameBold,roleBold,navBold,buttonBold,footerBold}';const params=new URLSearchParams({query,perspective:'published'});const response=await fetch('https://'+project+'.apicdn.sanity.io/v2025-02-19/data/query/'+dataset+'?'+params,{signal:AbortSignal.timeout(4000)});if(!response.ok)throw Error('Unavailable');const content=(await response.json()).result||null;if(content){siteSettingsCache=content;siteSettingsAt=Date.now()}res.json({content});}catch{res.json({content:siteSettingsCache})}
 });
 
 // Fixed legacy destinations only; preserve search query strings without open redirects.

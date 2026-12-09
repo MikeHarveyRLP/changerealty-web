@@ -9,11 +9,13 @@
  function asset(value){try{const url=new URL(value);return url.protocol==='https:'&&url.hostname==='cdn.sanity.io'?url.href:null}catch{return null}}
  function size(name,value,min,max){if(Number.isFinite(value)&&value>=min&&value<=max)document.documentElement.style.setProperty(name,value+'px');else document.documentElement.style.removeProperty(name)}
  function render(c){if(!c||typeof c!=='object')return;document.documentElement.classList.add('cms-content-active');
-  const pairs=[['.hero .eyebrow','heroEyebrow'],['#hero-title','heroTitle'],['.location-field>span','searchLabel'],['.experience .eyebrow','experienceEyebrow'],['#experience-title','experienceTitle'],['.experience>.experience-copy','experienceText'],['.office-section .eyebrow','officeEyebrow'],['#office-title','officeTitle']];pairs.forEach(([selector,key])=>text(selector,c[key]));
+  const pairs=[['#hero-title','heroTitle'],['.location-field>span','searchLabel'],['.experience .eyebrow','experienceEyebrow'],['#experience-title','experienceTitle'],['.experience>.experience-copy','experienceText'],['.office-section .eyebrow','officeEyebrow'],['#office-title','officeTitle']];pairs.forEach(([selector,key])=>text(selector,c[key]));
   const input=document.querySelector('.home-search input');if(input){input.placeholder=typeof c.searchPlaceholder==='string'&&c.searchPlaceholder.length<=200?c.searchPlaceholder:'City, address or MLS® number'}
   const button=document.querySelector('.home-search button');if(button){button.firstChild.textContent=(typeof c.searchButton==='string'&&c.searchButton.trim()?c.searchButton.slice(0,30):'Search')+' ';}
   for(const [css,key]of [['--cms-heading-font','headingFont'],['--cms-body-font','bodyFont']]){if(fonts[c[key]])document.documentElement.style.setProperty(css,fonts[c[key]]);else document.documentElement.style.removeProperty(css)}
   size('--cms-hero-size',c.heroSize,36,88);size('--cms-heading-size',c.headingSize,26,60);size('--cms-body-size',c.bodySize,13,22);size('--cms-office-size',c.officeSize,24,48);
+  size('--cms-label-size',c.labelSize,9,20);
+  for(const [selector,field]of [['#hero-title','heroBold'],['#experience-title','experienceBold'],['#office-title','officeBold'],['.experience-copy','bodyBold'],['.experience .eyebrow,.office-section .eyebrow','labelsBold']])document.querySelectorAll(selector).forEach(el=>{if(typeof c[field]==='boolean')el.style.fontWeight=c[field]?'700':'400';else el.style.removeProperty('font-weight')});
   if(video&&source){const next=asset(c.heroVideoUrl)||originalVideo;if(source.getAttribute('src')!==next){source.src=next;video.load();if(!matchMedia('(prefers-reduced-motion: reduce)').matches)video.play().catch(()=>{})}const poster=asset(c.heroPosterUrl)||originalPoster;if(poster)video.setAttribute('poster',poster);else video.removeAttribute('poster');}
  }
  if(new URLSearchParams(location.search).get('editorPreview')==='1'){

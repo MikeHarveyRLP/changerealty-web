@@ -2,7 +2,6 @@ import {defineType,defineField} from 'sanity';
 const text=(name,title,group,value,max=200)=>defineField({name,title,type:'string',group,initialValue:value,validation:r=>r.required().max(max)});
 const size=(name,title,value,min,max)=>defineField({name,title,type:'number',group:'style',initialValue:value,validation:r=>r.required().integer().min(min).max(max),description:`Pixels. Choose ${min}–${max}; mobile sizes adjust automatically.`});
 export default defineType({name:'homepage',title:'Homepage',type:'document',groups:[{name:'hero',title:'Video & search',default:true},{name:'experience',title:'Experience message'},{name:'listings',title:'Office listings'},{name:'style',title:'Fonts & sizes'}],fields:[
- text('heroEyebrow','Small heading above the headline','hero','WATERLOO REGION & BEYOND'),
  text('heroTitle','Main headline','hero','Where’s your next change?',100),
  text('searchLabel','Search field label','hero','Location or MLS®'),
  text('searchPlaceholder','Search placeholder','hero','City, address or MLS® number'),
@@ -16,5 +15,7 @@ export default defineType({name:'homepage',title:'Homepage',type:'document',grou
  defineField({name:'headingFont',title:'Heading font',type:'string',group:'style',initialValue:'manrope',options:{list:[{title:'Manrope (current)',value:'manrope'},{title:'DM Sans',value:'dm-sans'},{title:'Georgia (serif)',value:'georgia'},{title:'Arial',value:'arial'}]},validation:r=>r.required()}),
  defineField({name:'bodyFont',title:'Body font',type:'string',group:'style',initialValue:'dm-sans',options:{list:[{title:'DM Sans (current)',value:'dm-sans'},{title:'Manrope',value:'manrope'},{title:'Georgia (serif)',value:'georgia'},{title:'Arial',value:'arial'}]},validation:r=>r.required()}),
  size('heroSize','Main headline size',64,36,88),size('headingSize','Experience heading size',44,26,60),size('bodySize','Experience message size',16,13,22),size('officeSize','Carousel heading size',34,24,48),
+ ...[['heroBold','Bold main headline'],['experienceBold','Bold experience heading'],['officeBold','Bold carousel heading'],['bodyBold','Bold experience message'],['labelsBold','Bold small headings']].map(([name,title])=>defineField({name,title,type:'boolean',group:'style',description:'Optional; leave unset for the current style.'})),
+ defineField({name:'labelSize',title:'Small heading size',type:'number',group:'style',validation:r=>r.integer().min(9).max(20)}),
  ],preview:{prepare:()=>({title:'Homepage',subtitle:'Text, video, fonts and sizes'})}});
 

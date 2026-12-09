@@ -1,0 +1,1 @@
+export{t as default}from"./sanity-nc5quXmf.js";

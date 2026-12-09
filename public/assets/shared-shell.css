@@ -27,3 +27,17 @@ footer.global-footer{display:grid;grid-template-columns:1fr auto 1fr;align-items
 .carousel-controls button{width:auto;min-width:60px;padding:0 12px;font-size:13px}
 @media(max-width:1450px) and (min-width:761px){.global-header{flex-direction:column;align-items:stretch;gap:14px}.global-navigation{justify-content:flex-end}.global-header .global-brand{justify-content:flex-start}}
 @media(max-width:760px){.global-header{display:block;padding:16px 5%}.global-brand{display:grid;grid-template-columns:72px minmax(0,1fr) 86px;gap:10px}.global-brand .rlp-logo{width:72px}.global-brand .change-logo{width:86px;height:100px}.global-header .global-name{font-size:clamp(14px,4vw,20px);letter-spacing:.08em}.global-role{font-size:9px;letter-spacing:.04em}.global-header .brand-button{font-size:10px;padding:6px;min-width:0;width:100%}.global-identity{gap:6px}.global-navigation{margin-top:18px;display:flex;justify-content:space-between;gap:10px}.global-header .menu-toggle{display:flex;align-items:center;gap:10px;background:#fff;border:0;font-size:13px;padding:10px 0}.global-header nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;padding:16px 5%;box-shadow:0 12px 20px #0002;gap:0}.global-header nav.open{display:flex;flex-direction:column;align-items:stretch}.global-header nav a,.global-header nav summary{display:block;padding:14px 0}.global-header nav details>div{position:static;box-shadow:none;padding-left:18px}.global-header .shell-button{padding:9px 13px}footer.global-footer{grid-template-columns:1fr;text-align:center;justify-items:center;gap:28px}.global-footer .footer-identity{align-items:center;grid-row:1;grid-column:1}.global-footer .footer-change{grid-row:2;grid-column:1}.global-footer .brokerage{grid-row:3;grid-column:1;justify-self:center}.global-footer .global-footer-bottom{grid-row:4;grid-column:1}.footer-change img{width:240px;height:240px}}
+
+/* Branding corrections */
+.global-brand .rlp-logo{width:260px;height:auto}
+.hero-brand-logo{display:block;width:160px;height:160px;object-fit:contain;margin:0 auto 16px;padding:8px;border-radius:4px;background:rgba(255,255,255,.94)}
+.hero h1{margin-top:10px}
+.global-footer .footer-identity{justify-self:start;text-align:left;align-items:flex-start}
+.global-header .global-name{font-size:var(--shell-header-name-size,var(--shell-name-size,24px))}
+.global-footer .global-name{font-size:var(--shell-footer-name-size,var(--shell-name-size,24px))}
+.global-role{font-size:var(--shell-role-size,12px);font-weight:var(--shell-role-weight,800)}
+.global-header .global-name,.global-footer .global-name{font-weight:var(--shell-name-weight,400)}
+.global-header nav{font-weight:var(--shell-nav-weight,400)}
+.global-header .brand-button,.global-footer .brand-button,.global-actions a{font-size:var(--shell-button-size,12px);font-weight:var(--shell-button-weight,400)}
+.global-footer .brokerage p{font-weight:var(--shell-footer-weight,400)}
+@media(max-width:760px){.global-brand{grid-template-columns:144px minmax(0,1fr);gap:14px}.global-brand .rlp-logo{width:144px}.global-header .global-name{font-size:clamp(13px,4vw,var(--shell-header-name-size,var(--shell-name-size,20px)))}.global-role{font-size:var(--shell-role-size,9px)}.global-header .brand-button{font-size:var(--shell-button-size,10px)}.hero-brand-logo{width:130px;height:130px;margin-bottom:12px}.hero{height:650px}.hero h1{font-size:38px}.global-footer .footer-identity{justify-self:start;text-align:left;align-items:flex-start}}

@@ -11,6 +11,8 @@ export const pageSchemas=pages.map(page=>defineType({
  ...['heading','body'].map(kind=>defineField({name:kind+'Font',title:kind==='heading'?'Heading font':'Body font',type:'string',group:'style',options:{list:fontOptions},initialValue:'default'})),
  defineField({name:'headingSize',title:'Main heading size',type:'number',group:'style',description:'Optional, 26–64 pixels. Leave empty to retain the page design.',validation:r=>r.integer().min(26).max(64)}),
  ...['sectionHeadingSize','subheadingSize','labelSize'].map((name,i)=>defineField({name,title:['Section headings (H2)','Small headings (H3)','Introductory labels'][i],type:'number',group:'style',description:'Optional size in pixels.',validation:r=>r.integer().min(10).max(56)})),
+ ...['headingBold','bodyBold'].map((name,i)=>defineField({name,title:i?'Bold paragraphs':'Bold headings',type:'boolean',group:'style',description:'Optional; leave unset for the current style.'})),
+ defineField({name:'textBold',title:'Individual heading bold',type:'object',group:'style',fields:page.fields.filter(f=>/^h[123]$/.test(f.tag)).map(f=>defineField({name:f.name,title:f.title,type:'boolean'}))}),
  defineField({name:'textSizes',title:'Individual heading sizes',type:'object',group:'style',description:'Optional overrides for specific headings; leave blank to use the page sizes.',fields:page.fields.filter(f=>/^h[123]$/.test(f.tag)).map(f=>defineField({name:f.name,title:f.title,type:'number',validation:r=>r.integer().min(14).max(72)}))}),
  defineField({name:'bodySize',title:'Paragraph size',type:'number',group:'style',description:'Optional, 13–22 pixels.',validation:r=>r.integer().min(13).max(22)})],
  preview:{prepare:()=>({title:page.title,subtitle:'Website page text and style'})}
